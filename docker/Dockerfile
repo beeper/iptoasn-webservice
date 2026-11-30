@@ -1,4 +1,4 @@
-FROM alpine:3.16.2
+FROM alpine:3.24
 
 COPY Cargo.* /tmp/iptoasn/
 COPY src /tmp/iptoasn/src
@@ -6,13 +6,13 @@ COPY src /tmp/iptoasn/src
 WORKDIR /tmp/iptoasn
 
 RUN apk add --update --no-cache ca-certificates \
-                                libressl \
+                                libssl3 \
                                 llvm-libunwind \
                                 libgcc \
   && apk add --no-cache --virtual .build-rust \
     rust \
     cargo \
-    libressl-dev \
+    openssl-dev \
   \
   && cargo build --release \
   && strip target/release/iptoasn-webservice \

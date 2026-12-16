@@ -5,7 +5,7 @@ COPY src /tmp/iptoasn/src
 
 WORKDIR /tmp/iptoasn
 
-RUN apk add --update --no-cache ca-certificates \
+RUN apk upgrade --no-cache && apk add --update --no-cache ca-certificates \
                                 libssl3 \
                                 llvm-libunwind \
                                 libgcc \
